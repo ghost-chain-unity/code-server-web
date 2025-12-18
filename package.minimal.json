@@ -1,0 +1,14 @@
+{
+  "name": "code-server-replit",
+  "description": "VS Code in Browser - minimal for Replit",
+  "version": "4.91.1",
+  "private": true,
+  "engines": {
+    "node": "22"
+  },
+  "scripts": {
+    "start": "code-server --bind-addr 0.0.0.0:5000 --auth none",
+    "start:mobile": "code-server --config ~/.config/code-server/mobile.yaml",
+    "stop": "pkill code-server || true"
+  }
+}

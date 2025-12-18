@@ -1,0 +1,31 @@
+# code-server and IDE
+.config/code-server/
+.local/share/code-server/
+.vscode/
+*.code-workspace
+
+# Dependencies
+node_modules/
+*.npm
+
+# Build outputs
+out/
+dist/
+build/
+lib/vscode/
+
+# Development
+.DS_Store
+*.swp
+*.swo
+*~
+.env.local
+
+# Testing
+coverage/
+.nyc_output/
+test-results/
+
+# Release artifacts
+release/
+release-*

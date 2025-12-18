@@ -1,0 +1,35 @@
+modules = ["bash", "web", "nodejs-22"]
+[agent]
+expertMode = true
+
+[nix]
+channel = "stable-25_05"
+packages = ["git-lfs", "quilt", "jq", "rsync", "unzip", "gnumake", "gcc", "pkg-config", "python3", "xorg.libX11", "xorg.libxkbfile", "libsecret", "krb5", "code-server"]
+
+[workflows]
+runButton = "Project"
+
+[[workflows.workflow]]
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "code-server"
+
+[[workflows.workflow]]
+name = "code-server"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "code-server --bind-addr 0.0.0.0:5000 --auth none"
+waitForPort = 5000
+
+[workflows.workflow.metadata]
+outputType = "webview"
+
+[[ports]]
+localPort = 5000
+externalPort = 80
